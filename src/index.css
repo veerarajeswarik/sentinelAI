@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Midnight Command Design System */
+  --color-bg-primary: #0B0F1A;
+  --color-bg-card: #121826;
+  --color-bg-secondary: #1A2236;
+  --color-border: #2A344A;
+  
+  --color-text-primary: #E6EDF3;
+  --color-text-secondary: #9BA8C3;
+  --color-accent: #3A5FCD;
+  
+  /* Alert Colors */
+  --color-alert-green: #1F8B4C;
+  --color-alert-amber: #D4A017;
+  --color-alert-red: #C62828;
+  --color-alert-accident: #FF3B30;
+
+  --border-radius-base: 4px; /* Minimal rounded corners */
+  --font-family-base: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family-base);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography base */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+/* Scrollbar styling for government-grade feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-primary); 
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border); 
+  border-radius: var(--border-radius-base);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-secondary); 
+}
+
+/* Utilities */
+.card {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-base);
+  padding: 1.5rem;
+}
+
+.panel {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-base);
+  padding: 1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-base);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  background-color: var(--color-border);
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: #2a4cba;
+  border-color: #2a4cba;
+}
+
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-2 { gap: 0.5rem; }
+.gap-4 { gap: 1rem; }
+.gap-6 { gap: 1.5rem; }
+
+/* Status tags */
+.status-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--border-radius-base);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status-green { background-color: rgba(31, 139, 76, 0.2); color: var(--color-alert-green); border: 1px solid var(--color-alert-green); }
+.status-amber { background-color: rgba(212, 160, 23, 0.2); color: var(--color-alert-amber); border: 1px solid var(--color-alert-amber); }
+.status-red { background-color: rgba(198, 40, 40, 0.2); color: var(--color-alert-red); border: 1px solid var(--color-alert-red); }
+.status-accident { background-color: rgba(255, 59, 48, 0.2); color: var(--color-alert-accident); border: 1px solid var(--color-alert-accident); }

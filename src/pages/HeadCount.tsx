@@ -34,22 +34,27 @@ const HeadCount = () => {
 
   const currentCam = availableCameras[currentCamIndex] || availableCameras[0];
 
-  // Fluctuate headcount simulating AI tracking when video is playing
+  // Fetch real head count from backend
   useEffect(() => {
     if (!currentCam.isReal) {
       setActiveCount(0);
       return;
     }
 
-    // Default base count
-    setActiveCount(Math.floor(Math.random() * 40) + 10);
+    const fetchHeadCount = async () => {
+      try {
+        const response = await fetch(`http://localhost:8000/api/cameras/${currentCam.id}/count`);
+        if (response.ok) {
+          const data = await response.json();
+          setActiveCount(data.count || 0);
+        }
+      } catch (error) {
+        console.error('Failed to fetch head count:', error);
+      }
+    };
 
-    const interval = setInterval(() => {
-      setActiveCount(prev => {
-        const change = Math.floor(Math.random() * 7) - 3; // -3 to +3
-        return Math.max(0, prev + change); // never go below 0
-      });
-    }, 2000);
+    fetchHeadCount();
+    const interval = setInterval(fetchHeadCount, 1000);
 
     return () => clearInterval(interval);
   }, [currentCam]);

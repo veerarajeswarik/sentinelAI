@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, AlertOctagon } from 'lucide-react';
 import { useCameras } from '../context/CameraContext';
 
@@ -6,15 +6,16 @@ const Accident = () => {
   const { feeds } = useCameras();
   const [currentCamIndex, setCurrentCamIndex] = useState(0);
   const [flash, setFlash] = useState(false);
-  const [simulateAccident, setSimulateAccident] = useState(false);
+  const [accidentDetected, setAccidentDetected] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const hasFeeds = feeds.length > 0;
   
   const availableCameras = hasFeeds ? feeds.map(f => ({
     id: f.id,
     location: f.name,
-    status: simulateAccident ? 'Accident Detected' : 'Monitoring',
-    hasIncident: simulateAccident,
+    status: accidentDetected ? 'Accident Detected' : 'Monitoring',
+    hasIncident: accidentDetected,
     isReal: true,
     url: f.url
   })) : [
@@ -32,19 +33,35 @@ const Accident = () => {
 
   const currentCam = availableCameras[currentCamIndex] || availableCameras[0];
 
-  // Logic to simulate an accident dynamically after random interval
+  // Fetch accident detection from backend
   useEffect(() => {
     if (!currentCam.isReal) return;
     
-    // reset when switching feeds
-    setSimulateAccident(false);
-    
-    const timeout = setTimeout(() => {
-      setSimulateAccident(true);
-    }, Math.floor(Math.random() * 8000) + 4000); // Trigger between 4-12 seconds
+    const fetchAccidentStatus = async () => {
+      try {
+        const response = await fetch(`http://localhost:8000/api/cameras/${currentCam.id}/accident`);
+        if (response.ok) {
+          const data = await response.json();
+          if (data.accident && !accidentDetected) {
+            setAccidentDetected(true);
+            // Play alert sound
+            if (audioRef.current) {
+              audioRef.current.play().catch(e => console.error('Audio play failed:', e));
+            }
+          } else if (!data.accident) {
+            setAccidentDetected(false);
+          }
+        }
+      } catch (error) {
+        console.error('Failed to fetch accident status:', error);
+      }
+    };
 
-    return () => clearTimeout(timeout);
-  }, [currentCamIndex, currentCam.isReal]);
+    fetchAccidentStatus();
+    const interval = setInterval(fetchAccidentStatus, 1000);
+
+    return () => clearInterval(interval);
+  }, [currentCam.isReal, currentCam.id, accidentDetected]);
 
   // Flashing effect for emergency
   useEffect(() => {
